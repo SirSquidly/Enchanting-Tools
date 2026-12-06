@@ -67,8 +67,10 @@ public class ItemExtractingBook extends Item implements IAnvilSpecialBehavior
             { ItemEnchantedBook.addEnchantment(book, new EnchantmentData(ench, lvl)); }
         });
 
+        int cost = (int) (((10.0 / selected.getRarity().getWeight()) + 3) * level * Config.item.extractingBook.extractCostMultiplier);
+
         event.setOutput(book);
-        event.setCost(((10 / selected.getRarity().getWeight()) + 3) * level);
+        event.setCost(cost);
         event.setMaterialCost(1);
     }
 

@@ -65,6 +65,8 @@ public class ItemEnchantedInkwell extends Item implements IAnvilSpecialBehavior
         for (Map.Entry<Enchantment, Integer> entry : enchants.entrySet())
         { cost += ((10 / entry.getKey().getRarity().getWeight()) + 3) * entry.getValue(); }
 
+        cost = (int) (cost * Config.item.inkwell.inkwellCostMultiplier);
+
         event.setCost(cost);
     }
 

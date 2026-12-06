@@ -189,6 +189,11 @@ public class Config
             @net.minecraftforge.common.config.Config.Comment("Set to false to disable the Extracting Book information tooltip.")
             public boolean enableTooltip = true;
 
+            @net.minecraftforge.common.config.Config.RangeDouble(min = 0, max = 10.0)
+            @net.minecraftforge.common.config.Config.LangKey("config.enchanter_tools.item.extractingBook.extractCostMultiplier")
+            @net.minecraftforge.common.config.Config.Comment("The experience cost multiplier when using the Extracting Book to remove enchantments.")
+            public double extractCostMultiplier = 1.0;
+
             @net.minecraftforge.common.config.Config.LangKey("config.enchanter_tools.item.extractingBook.extractEnchantBlacklist")
             @net.minecraftforge.common.config.Config.Comment("A list of enchantments that cannot be extracted via the Extracting Book.")
             public String[] extractEnchantBlacklist =
@@ -247,6 +252,11 @@ public class Config
             @net.minecraftforge.common.config.Config.LangKey("config.enchanter_tools.item.enableTooltip")
             @net.minecraftforge.common.config.Config.Comment("Set to false to disable the Enchanted Inkwell information tooltip.")
             public boolean enableTooltip = true;
+
+            @net.minecraftforge.common.config.Config.RangeDouble(min = 0, max = 10.0)
+            @net.minecraftforge.common.config.Config.LangKey("config.enchanter_tools.item.enchantedInkwell.inkwellCostMultiplier")
+            @net.minecraftforge.common.config.Config.Comment("The experience cost multiplier when using the Enchanted Inkwell to add enchantments to books.")
+            public double inkwellCostMultiplier = 1.0;
 
             @net.minecraftforge.common.config.Config.LangKey("config.enchanter_tools.item.enchantedInkwell.inkwell_lootTables")
             @net.minecraftforge.common.config.Config.Comment("Loot Tables the Enchanted Inkwell will be injected into. Non-replacing.")
