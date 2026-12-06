@@ -49,14 +49,13 @@ public class ConfigParser
 		{
 			ItemStack book = getItemStackFromString(S);
 
-			if (book == ItemStack.EMPTY)
-			{
-				enchanterTools.LOGGER.error("Chiseled Bookshelf accepted book {} was not found, skipping...", S);
-				continue;
-			}
+            if (!book.isEmpty()) {
+                ConfigCache.bookshelfAcceptedBooks.add(book);
+            } else {
+                enchanterTools.LOGGER.error("Chiseled Bookshelf accepted book {} was not found, skipping...", S);
+            }
 
-			ConfigCache.bookshelfAcceptedBooks.add(book);
-		}
+        }
 		ConfigCache.bookshelfAcceptedNames.addAll(Arrays.asList(Config.block.chiseledBookshelf.acceptedNames));
 	}
 
@@ -71,13 +70,12 @@ public class ConfigParser
 		{
 			Enchantment enchant = getEnchantmentFromString(S);
 
-			if (enchant == null)
-			{
-				enchanterTools.LOGGER.error("Chiseled Bookshelf blacklisted enchant {} was not found, skipping...", S);
-				continue;
-			}
-			ConfigCache.brazierBurnEnchantBlacklist.add(S);
-		}
+            if (enchant != null) {
+                ConfigCache.brazierBurnEnchantBlacklist.add(S);
+            } else {
+                enchanterTools.LOGGER.error("Arcane Brazier blacklisted enchant {} was not found, skipping...", S);
+            }
+        }
 		for(String S : Config.block.arcaneBrazier.burningItemBlacklist)
 		{
 			ItemStack stack = getItemStackFromString(S);
@@ -102,30 +100,27 @@ public class ConfigParser
 		{
 			Enchantment enchant = getEnchantmentFromString(S);
 
-			if (enchant == null)
-			{
-				enchanterTools.LOGGER.error("Extracting Book blacklisted enchant {} was not found, skipping...", S);
-				continue;
-			}
-			ConfigCache.extractBookExtractEnchantBlacklist.add(S);
-		}
+            if (enchant != null) {
+                ConfigCache.extractBookExtractEnchantBlacklist.add(S);
+            } else {
+                enchanterTools.LOGGER.error("Extracting Book blacklisted enchant {} was not found, skipping...", S);
+            }
+        }
 		for(String S : Config.item.extractingBook.extractItemBlacklist)
 		{
 			ItemStack stack = getItemStackFromString(S);
 
-			if (stack.isEmpty())
-			{
-				enchanterTools.LOGGER.error("Extracting Book blacklisted item {} was not found, skipping...", S);
-				continue;
-			}
+            if (!stack.isEmpty()) {
+                ConfigCache.extractBookExtractItemBlacklist.add(stack);
+            } else {
+                enchanterTools.LOGGER.error("Extracting Book blacklisted item {} was not found, skipping...", S);
+            }
 
-			ConfigCache.extractBookExtractItemBlacklist.add(stack);
-		}
+        }
 	}
 
 	public static void parseEightBallConfigs()
 	{
-		ConfigCache.eightBallInjectChances.clear();
 		ConfigCache.eightBallInjectLootTables.clear();
 
 		if(!Config.item.enchantedEightBall.enable) return;
@@ -134,20 +129,17 @@ public class ConfigParser
 		{
 			String[] split = S.split("=");
 
-			if (split.length != 2)
-			{
-				enchanterTools.LOGGER.error("Enchanted 8 Ball loot table entry {} is improperly written! Did you use a '=' properly?", S);
-				continue;
-			}
+            if (split.length == 2) {
+				ConfigCache.eightBallInjectLootTables.put(new ResourceLocation(split[0]), getFloatFromString(split[1], 0.02f));
+            } else {
+                enchanterTools.LOGGER.error("Enchanted 8 Ball loot table entry {} is improperly written! Did you use a '=' properly?", S);
+            }
 
-			ConfigCache.eightBallInjectLootTables.add(new ResourceLocation(split[0]));
-			ConfigCache.eightBallInjectChances.add(getFloatFromString(split[1], 0.02f));
-		}
+        }
 	}
 
 	public static void parseInkwellConfigs()
 	{
-		ConfigCache.inkwellInjectChances.clear();
 		ConfigCache.inkwellInjectLootTables.clear();
 
 		if(!Config.item.inkwell.enable) return;
@@ -156,15 +148,13 @@ public class ConfigParser
 		{
 			String[] split = S.split("=");
 
-			if (split.length != 2)
-			{
-				enchanterTools.LOGGER.error("Enchanted Inkwell loot table entry {} is improperly written! Did you use a '=' properly?", S);
-				continue;
-			}
+            if (split.length == 2) {
+                ConfigCache.inkwellInjectLootTables.put(new ResourceLocation(split[0]), getFloatFromString(split[1], 0.001f));
+            } else {
+                enchanterTools.LOGGER.error("Enchanted Inkwell loot table entry {} is improperly written! Did you use a '=' properly?", S);
+            }
 
-			ConfigCache.inkwellInjectLootTables.add(new ResourceLocation(split[0]));
-			ConfigCache.inkwellInjectChances.add(getFloatFromString(split[1], 0.001f));
-		}
+        }
 	}
 
 	public static void parseComprehensionConfigs()
@@ -176,13 +166,12 @@ public class ConfigParser
 		for(String S : Config.potionEffects.comprehension.entityBlacklist)
 		{
 			ResourceLocation entityResourceloc = getEntityFromString(S);
-			if (entityResourceloc == null)
-			{
-				enchanterTools.LOGGER.error("Comprehension effect entity {} is returning null, is the entity ID written properly/does it exist? Skipping...", S);
-				continue;
-			}
-			ConfigCache.comprehensionEntityBlacklist.add(entityResourceloc);
-		}
+            if (entityResourceloc != null) {
+                ConfigCache.comprehensionEntityBlacklist.add(entityResourceloc);
+            } else {
+                enchanterTools.LOGGER.error("Comprehension effect entity {} is returning null, is the entity ID written properly/does it exist? Skipping...", S);
+            }
+        }
 	}
 
 	public static Set<RuneType> parseLapisRuneConfigs()

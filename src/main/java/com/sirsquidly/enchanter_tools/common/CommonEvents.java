@@ -198,15 +198,15 @@ public class CommonEvents
     {
         ResourceLocation tableName = event.getName();
 
-        if (Config.item.enchantedEightBall.enable && ConfigCache.eightBallInjectLootTables.contains(tableName))
+        if (Config.item.enchantedEightBall.enable && ConfigCache.eightBallInjectLootTables.containsKey(tableName))
         {
-            injectPool(event.getTable(), ConfigCache.eightBallInjectChances.get(ConfigCache.eightBallInjectLootTables.indexOf(tableName)),
+            injectPool(event.getTable(), ConfigCache.eightBallInjectLootTables.get(tableName),
                     "enchanted_eight_ball_pool", createLootEntry("enchanted_eight_ball_entry", EnchanterToolsItems.ENCHANTED_EIGHT_BALL, CommonEvents::createEnchantedEightBall));
         }
 
-        if (Config.item.inkwell.enable && ConfigCache.inkwellInjectLootTables.contains(tableName))
+        if (Config.item.inkwell.enable && ConfigCache.inkwellInjectLootTables.containsKey(tableName))
         {
-            injectPool(event.getTable(), ConfigCache.inkwellInjectChances.get(ConfigCache.inkwellInjectLootTables.indexOf(tableName)),
+            injectPool(event.getTable(), ConfigCache.inkwellInjectLootTables.get(tableName),
                     "enchanted_inkwell_ball_pool", createLootEntry("enchanted_inkwell_ball_entry", EnchanterToolsItems.ENCHANTED_INKWELL, CommonEvents::createEnchantedInkwell));
         }
     }
