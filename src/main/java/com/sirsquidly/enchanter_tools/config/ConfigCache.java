@@ -1,11 +1,13 @@
 package com.sirsquidly.enchanter_tools.config;
 
 import com.google.common.collect.Lists;
+import com.google.common.collect.Maps;
 import com.google.common.collect.Sets;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.ResourceLocation;
 
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 /**
@@ -26,11 +28,9 @@ public class ConfigCache
     public static List<String> extractBookExtractEnchantBlacklist = Lists.newArrayList();
     public static List<ItemStack> extractBookExtractItemBlacklist = Lists.newArrayList();
 
-    public static List<ResourceLocation> eightBallInjectLootTables = Lists.newArrayList();
-    public static List<Float> eightBallInjectChances = Lists.newArrayList();
+    public static Map<ResourceLocation, Float> eightBallInjectLootTables = Maps.newHashMap();
 
-    public static List<ResourceLocation> inkwellInjectLootTables = Lists.newArrayList();
-    public static List<Float> inkwellInjectChances = Lists.newArrayList();
+    public static Map<ResourceLocation, Float> inkwellInjectLootTables = Maps.newHashMap();
 
     /** Effects */
 
