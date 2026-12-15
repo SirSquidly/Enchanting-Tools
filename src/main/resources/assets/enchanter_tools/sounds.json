@@ -12,22 +12,22 @@
 		"subtitle": "subtitles.block.generic.break",
 		"sounds": [ "enchanter_tools:block/chiseled_bookshelf/break1", "enchanter_tools:block/chiseled_bookshelf/break2",
 			"enchanter_tools:block/chiseled_bookshelf/break3", "enchanter_tools:block/chiseled_bookshelf/break4",
-			",enchanter_tools:block/chiseled_bookshelf/break5", "enchanter_tools:block/chiseled_bookshelf/break6"]
+			"enchanter_tools:block/chiseled_bookshelf/break5", "enchanter_tools:block/chiseled_bookshelf/break6"]
 	},
 	"block.chiseled_bookshelf.fall":
 	{
 		"category": "block",
-		"sounds": [ "enchanter_tools:block/chiseled_bookshelf/step1", "enchanter_tools:block/chiseled_bookshelf/step",
+		"sounds": [ "enchanter_tools:block/chiseled_bookshelf/step1", "enchanter_tools:block/chiseled_bookshelf/step2",
 			"enchanter_tools:block/chiseled_bookshelf/step3", "enchanter_tools:block/chiseled_bookshelf/step4",
-			",enchanter_tools:block/chiseled_bookshelf/step5"]
+			"enchanter_tools:block/chiseled_bookshelf/step5"]
 	},
 	"block.chiseled_bookshelf.hit":
 	{
 		"category": "block",
 		"subtitle": "subtitles.block.generic.hit",
-		"sounds": [ "enchanter_tools:block/chiseled_bookshelf/step1", "enchanter_tools:block/chiseled_bookshelf/step",
+		"sounds": [ "enchanter_tools:block/chiseled_bookshelf/step1", "enchanter_tools:block/chiseled_bookshelf/step2",
 			"enchanter_tools:block/chiseled_bookshelf/step3", "enchanter_tools:block/chiseled_bookshelf/step4",
-			",enchanter_tools:block/chiseled_bookshelf/step5"]
+			"enchanter_tools:block/chiseled_bookshelf/step5"]
 	},
 	"block.chiseled_bookshelf.insert":
 	{
@@ -63,15 +63,15 @@
 		"subtitle": "subtitles.block.generic.place",
 		"sounds": [ "enchanter_tools:block/chiseled_bookshelf/break1", "enchanter_tools:block/chiseled_bookshelf/break2",
 			"enchanter_tools:block/chiseled_bookshelf/break3", "enchanter_tools:block/chiseled_bookshelf/break4",
-			",enchanter_tools:block/chiseled_bookshelf/break5", "enchanter_tools:block/chiseled_bookshelf/break6"]
+			"enchanter_tools:block/chiseled_bookshelf/break5", "enchanter_tools:block/chiseled_bookshelf/break6"]
 	},
 	"block.chiseled_bookshelf.step":
 	{
 		"category": "block",
 		"subtitle": "subtitles.block.generic.footsteps",
-		"sounds": [ "enchanter_tools:block/chiseled_bookshelf/step1", "enchanter_tools:block/chiseled_bookshelf/step",
+		"sounds": [ "enchanter_tools:block/chiseled_bookshelf/step1", "enchanter_tools:block/chiseled_bookshelf/step2",
 			"enchanter_tools:block/chiseled_bookshelf/step3", "enchanter_tools:block/chiseled_bookshelf/step4",
-			",enchanter_tools:block/chiseled_bookshelf/step5"]
+			"enchanter_tools:block/chiseled_bookshelf/step5"]
 	},
 	"item.enchanted_eight_ball.use":
 	{
